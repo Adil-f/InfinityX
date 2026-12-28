@@ -1,7 +1,15 @@
 # Netlify
 
-This repository's recovery platform is a Flask + SQLite application. Netlify cannot execute that backend, persist the database, or store evidence uploads.
+Live static site: https://insta-recovery-x.netlify.app
 
-If a static brochure is published later, keep the Flask origin on a separate HTTPS host and never put secrets in a static build.
+The Netlify project `insta-recovery-x` is on team `adilfayyaz2007`. It publishes the `public/` folder: landing page, official Meta support links, and local-workspace instructions.
 
-No live Netlify deployment was performed for this Flask app because the runtime is incompatible. Netlify CLI can be installed, but publishing still needs a Netlify login, and even then this Python server cannot run on Netlify.
+This recovery platform is a Flask + SQLite application. Netlify cannot execute that backend, persist the database, or store evidence uploads. Login, diagnostics, appeal drafts, the evidence vault, and the phishing scan run from the local Flask app at `http://127.0.0.1:5000`.
+
+Keep `.netlify/` out of git. Do not publish the repository root, `instance/`, or uploaded evidence.
+
+To redeploy the static site from a linked folder:
+
+```bash
+netlify deploy --prod --dir public
+```

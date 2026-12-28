@@ -1,0 +1,3 @@
+These font files are from the Google Fonts project and are licensed under the SIL Open Font License 1.1.
+
+Families used: Cinzel, Creepster, Inter, Share Tech Mono.

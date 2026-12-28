@@ -46,6 +46,6 @@ python -m pytest -v
 
 Use Gunicorn behind HTTPS. See `docs/INSTALLATION.md`. Never expose Flask's development server publicly.
 
-Netlify can host static files only. This Flask application needs a Python host with persistent disk. Do not publish the repository root as a Netlify site and expect login, SQLite, or uploads to work.
+The published static site is https://insta-recovery-x.netlify.app. Netlify hosts that visual page only. This Flask application needs a Python host with persistent disk. Login, SQLite, and uploads stay on the local workspace.
 
 See `docs/SECURITY.md`, `docs/RECOVERY_GUIDE.md`, `docs/API_LIMITATIONS.md`, and `TEST_REPORT.txt`.
