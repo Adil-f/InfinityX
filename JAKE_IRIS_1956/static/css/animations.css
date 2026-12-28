@@ -1,0 +1,20 @@
+.scanlines {
+  pointer-events: none; position: fixed; inset: 0; z-index: 20;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.025), rgba(255,255,255,.025) 1px, transparent 2px, transparent 4px);
+  mix-blend-mode: overlay;
+}
+.glitch { position: relative; }
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; left: 0; top: 0; opacity: .55;
+}
+.glitch::before { color: var(--red); transform: translate(1px, 0); }
+.glitch::after { color: var(--purple); transform: translate(-1px, 0); }
+.scanner { height: 8px; background: #1a1014; border-radius: 99px; overflow: hidden; margin: 8px 0 16px; }
+.scanner .beam { width: 30%; height: 100%; background: linear-gradient(90deg, transparent, var(--red), transparent); animation: scan 2.4s linear infinite; }
+.vault-anim { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--purple), var(--red), var(--purple)); background-size: 200% 100%; animation: vault 3s linear infinite; }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+@keyframes vault { from { background-position: 0 0; } to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .scanlines, .glitch::before, .glitch::after, .scanner .beam, .vault-anim { animation: none; display: none; }
+  .glitch::before, .glitch::after { display: none; }
+}

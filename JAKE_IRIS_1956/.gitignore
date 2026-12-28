@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+instance/*.sqlite3
+instance/*.key
+instance/*.sqlite3-*
+storage/**
+!storage/.gitkeep
+*.zip
+.pytest_cache/
+.coverage
+htmlcov/

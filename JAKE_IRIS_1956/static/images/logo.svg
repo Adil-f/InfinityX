@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="JAKE IRIS 1956">
+  <rect width="96" height="96" rx="18" fill="#07070a"/>
+  <circle cx="48" cy="48" r="30" fill="none" stroke="#7a1020" stroke-width="2"/>
+  <circle cx="48" cy="48" r="18" fill="none" stroke="#c81d3a" stroke-width="2"/>
+  <circle cx="48" cy="48" r="7" fill="#c81d3a"/>
+  <path d="M18 48h12M66 48h12M48 18v12M48 66v12" stroke="#6d28d9" stroke-width="2"/>
+  <text x="48" y="90" text-anchor="middle" font-size="8" fill="#f3d2d8" font-family="Georgia, serif">JP</text>
+</svg>

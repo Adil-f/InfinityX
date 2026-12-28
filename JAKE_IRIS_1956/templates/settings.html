@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body_class %}page-settings{% endblock %}
+{% block title %}Settings · JAKE_IRIS_1956{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Settings</p>
+  <h1>Local workspace</h1>
+</section>
+<section class="panel">
+  <h2>Backup</h2>
+  <p>Download a ZIP of the SQLite database and evidence files. Keep it private.</p>
+  <a class="btn" href="{{ url_for('settings.backup') }}">Download backup</a>
+</section>
+<section class="panel">
+  <h2>Restore</h2>
+  <p>Restoring replaces the current database. You will need to sign in again.</p>
+  <form method="post" action="{{ url_for('settings.restore') }}" enctype="multipart/form-data" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="backup" accept=".zip" required>
+    <button class="btn" type="submit">Restore backup</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Password reset</h2>
+  <p>There is no email reset in this local build. On the machine that holds the database, run:</p>
+  <pre>flask --app app reset-password</pre>
+  <p>The command never prints the new password. Existing sessions are invalidated.</p>
+</section>
+{% endblock %}

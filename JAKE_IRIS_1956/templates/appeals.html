@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block body_class %}page-appeals{% endblock %}
+{% block title %}Appeal Centre · JAKE_IRIS_1956{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Appeal Centre</p>
+  <h1>Document generation</h1>
+  <p>Drafts stay on this device until you copy them into an official Meta form. Generating a draft is not a submission.</p>
+</section>
+<section class="panel">
+  <h2>Cases</h2>
+  <ul class="plain">
+    {% for item in cases %}
+      <li><a href="{{ url_for('appeals.centre', case_id=item.id) }}">{{ item.case_code }}</a> · @{{ item.ig_username }}</li>
+    {% else %}
+      <li>Create a recovery case first.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% if case %}
+<section class="panel">
+  <h2>{{ case.case_code }} drafts</h2>
+  <form method="post" action="{{ url_for('recovery.make_appeals', case_id=case.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">Generate three versions</button>
+  </form>
+</section>
+{% for appeal in appeals %}
+<section class="panel">
+  <h3>{{ appeal.version }}</h3>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="appeal_id" value="{{ appeal.id }}">
+    <textarea name="body" rows="12">{{ appeal.body }}</textarea>
+    <div class="row">
+      <button class="btn" type="submit">Save edits</button>
+      <button class="btn ghost copy-btn" type="button" data-copy="{{ appeal.id }}">Copy</button>
+      <a class="btn ghost" href="{{ url_for('appeals.pdf', case_id=case.id, appeal_id=appeal.id) }}">PDF</a>
+    </div>
+  </form>
+  <textarea class="sr-only" id="copy-{{ appeal.id }}">{{ appeal.body }}</textarea>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

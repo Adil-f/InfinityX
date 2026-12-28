@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body_class %}page-recovery{% endblock %}
+{% block title %}Recovery Centre · JAKE_IRIS_1956{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Recovery Centre</p>
+  <h1>Start diagnostics</h1>
+  <p>Enter the Instagram identity you own. A username cannot reveal a private ban reason.</p>
+</section>
+<section class="scanner" aria-hidden="true"><div class="beam"></div></section>
+<section class="panel">
+  <form method="post" class="stack" id="diag-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Instagram username <input name="username" id="username" placeholder="@username" value="{{ prefill.username }}" required></label>
+    <label>Profile URL <input name="profile_url" id="profile_url" placeholder="https://www.instagram.com/username/" value="{{ prefill.profile_url }}"></label>
+    <label>Optional public profile ID <input name="profile_id" maxlength="64" value="{{ prefill.profile_id }}"></label>
+    <label>Problem category
+      <select name="category" required>
+        {% for item in categories %}
+          <option value="{{ item }}">{{ item }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="btn" type="submit">START DIAGNOSTICS</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Guided recovery workflow</h2>
+  <ol>
+    {% for step in workflow %}<li>{{ step }}</li>{% endfor %}
+  </ol>
+</section>
+<section class="panel">
+  <h2>Open cases</h2>
+  {% if cases %}
+    <ul class="plain">
+      {% for case in cases %}
+        <li><a href="{{ url_for('recovery.diagnostics', case_id=case.id) }}">{{ case.case_code }}</a> · @{{ case.ig_username }} · {{ case.status }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No recovery cases yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/diagnostics.js') }}"></script>
+{% endblock %}

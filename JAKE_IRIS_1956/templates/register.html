@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register · JAKE_IRIS_1956{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>First-run registration</h1>
+  <p>Create an independent application login. Passwords are hashed with Argon2id. Instagram credentials are refused.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>App username <input name="username" autocomplete="username" required minlength="3" maxlength="32"></label>
+    <label>App password <input type="password" name="password" autocomplete="new-password" required minlength="12"></label>
+    <label>Confirm password <input type="password" name="confirm" autocomplete="new-password" required minlength="12"></label>
+    <button class="btn" type="submit">Create workspace</button>
+  </form>
+</section>
+{% endblock %}
