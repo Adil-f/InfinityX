@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block body_class %}page-dashboard{% endblock %}
+{% block title %}Dashboard · JAKE_IRIS_1956{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Dashboard</p>
+  <h1>Recovery operations</h1>
+  <p>Every figure below is counted from this workspace database. Empty values stay at zero.</p>
+</section>
+<section class="stats" id="stats">
+  <article><span>Total cases</span><strong>{{ stats.total_cases }}</strong></article>
+  <article><span>Active cases</span><strong>{{ stats.active_cases }}</strong></article>
+  <article><span>Submitted appeals</span><strong>{{ stats.submitted }}</strong></article>
+  <article><span>Pending cases</span><strong>{{ stats.pending }}</strong></article>
+  <article><span>User-confirmed recoveries</span><strong>{{ stats.restored }}</strong></article>
+  <article><span>Rejected cases</span><strong>{{ stats.rejected }}</strong></article>
+  <article><span>Security alerts</span><strong>{{ stats.security_alerts }}</strong></article>
+  <article><span>Phishing scans</span><strong>{{ stats.phishing_scans }}</strong></article>
+  <article><span>Evidence files</span><strong>{{ stats.evidence_count }}</strong></article>
+</section>
+<section class="grid-2">
+  <div class="panel">
+    <h2>Case status distribution</h2>
+    {% if distribution %}
+      <ul class="plain">
+        {% for row in distribution %}
+          <li>{{ row.status }} — {{ row.n }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No cases yet.</p>
+    {% endif %}
+  </div>
+  <div class="panel">
+    <h2>Recent activity</h2>
+    {% if activity %}
+      <ul class="plain">
+        {% for row in activity %}
+          <li><time>{{ row.created_at }}</time> {{ row.message }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No activity recorded.</p>
+    {% endif %}
+  </div>
+</section>
+<section class="panel">
+  <h2>Follow-up reminders</h2>
+  {% if reminders %}
+    <ul class="plain">
+      {% for row in reminders %}
+        <li>{{ row.case_code }} · @{{ row.ig_username }} · due {{ row.due_at }} — {{ row.note }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No reminders scheduled.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,7 @@
+@media (max-width: 800px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .nav { width: 100%; margin-left: 0; }
+  .topbar { align-items: flex-start; }
+  .shell { width: min(100% - 20px, 1100px); }
+  h1 { font-size: 1.6rem; }
+}

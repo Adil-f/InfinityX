@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block body_class %}page-recovery{% endblock %}
+{% block title %}{{ case.case_code }} · Diagnostics{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">{{ case.case_code }}</p>
+  <h1>@{{ case.ig_username }}</h1>
+  <p>Status: {{ case.status }} · Created {{ case.created_at }}</p>
+</section>
+<section class="panel">
+  <h2>Exact Instagram notification</h2>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="diagnose">
+    <label>Paste the notice or error text
+      <textarea name="notification" rows="5">{{ case.notification_text or '' }}</textarea>
+    </label>
+    <label>Your explanation
+      <textarea name="explanation" rows="4">{{ case.user_explanation or '' }}</textarea>
+    </label>
+    <button class="btn" type="submit">Analyze provided information</button>
+  </form>
+</section>
+{% if report %}
+<section class="panel">
+  <h2>Diagnostic report</h2>
+  <p class="warn">{{ report.analysis.disclaimer }}</p>
+  <p><strong>Likely category:</strong> {{ report.analysis.likely_category }}</p>
+  <p><strong>Confidence:</strong> {{ report.analysis.confidence }}</p>
+  <p><strong>Confirmed official reason:</strong> {{ report.analysis.confirmed_reason or 'None. This app cannot confirm a Meta decision.' }}</p>
+  <p><strong>User-reported notice:</strong> {{ report.analysis.user_reported_reason or 'Not provided.' }}</p>
+  <p><strong>Unknown or unverified:</strong> {{ 'Yes' if report.analysis.unknown_or_unverified else 'Keyword match only; still unverified by Meta.' }}</p>
+  {% if report.analysis.possible_contributing_factors %}
+    <h3>Possible contributing factors</h3>
+    <ul>{% for item in report.analysis.possible_contributing_factors %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% endif %}
+  <h3>Official recovery actions</h3>
+  <p><a href="{{ report.official_guidance.primary }}" rel="noopener noreferrer" target="_blank">{{ report.official_guidance.label }}</a></p>
+  <ol>{% for step in report.official_guidance.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  <p>{{ report.meta_ai_note }}</p>
+  <p class="hint">{{ report.accuracy_rule }}</p>
+  {% if report.appeal_appropriate %}
+    <form method="post" action="{{ url_for('recovery.make_appeals', case_id=case.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn" type="submit">Generate appeal drafts</button>
+    </form>
+  {% endif %}
+  <p><a class="btn ghost" href="{{ url_for('recovery.pdf', case_id=case.id) }}">Download PDF report</a></p>
+</section>
+{% endif %}
+<section class="grid-2">
+  <div class="panel">
+    <h2>Record a user submission</h2>
+    <p>Use this only after you personally submitted an appeal on an official Meta page.</p>
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="submit_record">
+      <label>Meta reference number <input name="meta_reference" maxlength="80"></label>
+      <button class="btn" type="submit">Mark submitted by user</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Follow-up planning</h2>
+    <p>12–24 hours is a planning window, not a guaranteed restoration deadline.</p>
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="follow_up">
+      <label>Hours
+        <select name="hours"><option value="12">12</option><option value="24">24</option></select>
+      </label>
+      <button class="btn" type="submit">Schedule reminder</button>
+    </form>
+  </div>
+</section>
+<section class="panel">
+  <h2>Update status from the actual response</h2>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="status">
+    <label>Status
+      <select name="status">
+        {% for item in statuses %}<option value="{{ item }}" {% if item == case.status %}selected{% endif %}>{{ item }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" name="restored_confirm" value="yes"> <span>I personally confirmed that I can access the Instagram account again.</span></label>
+    <button class="btn" type="submit">Update status</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Case notes</h2>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="note">
+    <textarea name="note" rows="3" required></textarea>
+    <button class="btn" type="submit">Save note</button>
+  </form>
+  <ul class="plain">{% for note in notes %}<li>{{ note.created_at }} — {{ note.body }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

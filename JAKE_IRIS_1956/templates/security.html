@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block body_class %}page-security{% endblock %}
+{% block title %}Security Centre · JAKE_IRIS_1956{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Security Centre</p>
+  <h1>System monitor</h1>
+  <p>Guidance and a preventive review based only on what you type. This app never asks for an Instagram password.</p>
+</section>
+<section class="panel">
+  <h2>Security checklist</h2>
+  <ul class="plain">
+    {% for item in checklist %}
+      <li><strong>{{ item.title }}.</strong> {{ item.detail }}</li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="panel">
+  <h2>Pre-ban risk diagnostics</h2>
+  <p>Leave a field blank or write “none” if it does not apply. This cannot predict Instagram's internal decisions.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Recent account warnings <textarea name="warnings" rows="2"></textarea></label>
+    <label>Content removal notifications <textarea name="removals" rows="2"></textarea></label>
+    <label>Login alerts <textarea name="login_alerts" rows="2"></textarea></label>
+    <label>Suspicious third-party application access <textarea name="third_party" rows="2"></textarea></label>
+    <label>Unrecognized sessions <textarea name="sessions" rows="2"></textarea></label>
+    <label>Security notifications <textarea name="security_notices" rows="2"></textarea></label>
+    <label>Reported policy violations <textarea name="violations" rows="2"></textarea></label>
+    <button class="btn" type="submit">Assess supplied indicators</button>
+  </form>
+</section>
+{% if report %}
+<section class="panel">
+  <h2>Risk {{ report.risk_category }} · confidence {{ report.confidence }}</h2>
+  <p>{{ report.disclaimer }}</p>
+  <ul>
+    {% for finding in report.findings %}
+      <li><strong>{{ finding.indicator }}:</strong> {{ finding.explanation }}
+        {% if finding.user_evidence %} Evidence: {{ finding.user_evidence }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <h3>Preventive actions</h3>
+  <ul>{% for action in report.recommended_actions %}<li>{{ action }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+<section class="panel">
+  <h2>How to review Instagram security yourself</h2>
+  <ul class="plain">
+    <li>Password hygiene: change the Instagram password only inside Instagram or Accounts Center.</li>
+    <li>Two-factor authentication: enable it in Instagram security settings.</li>
+    <li>Login activity: review recognized devices and log out of unknown sessions.</li>
+    <li>Third-party apps: revoke access you do not recognize.</li>
+    <li>Recovery email: keep the linked email account secured with its own unique password and 2FA.</li>
+    <li>After recovery: repeat the checklist before posting or connecting new apps.</li>
+  </ul>
+</section>
+{% endblock %}

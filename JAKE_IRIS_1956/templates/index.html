@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body_class %}page-landing{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">INSTA RECOVERY X</p>
+  <h1 class="glitch" data-text="Account diagnostics">Account diagnostics</h1>
+  <p class="lede">A local recovery assistant for legitimate account owners. It organizes notices, drafts appeals, and points to official Meta support. It cannot see Instagram's private enforcement records.</p>
+  <div class="hero-actions">
+    <a class="btn" href="{{ url_for('auth.register') }}">Create local workspace</a>
+    <a class="btn ghost" href="{{ url_for('auth.login') }}">Sign in</a>
+  </div>
+</section>
+<section class="panel">
+  <h2>Account identification</h2>
+  <p>Sign in first. Diagnostics then open in Recovery Centre. A username cannot reveal a private restriction reason.</p>
+  <form class="stack" method="get" action="{{ url_for('recovery.centre') }}">
+    <label>Instagram username <input name="username" placeholder="@username"></label>
+    <label>Profile URL <input name="profile_url" placeholder="https://www.instagram.com/username/"></label>
+    <label>Optional public profile ID <input name="profile_id"></label>
+    <button class="btn" type="submit">START DIAGNOSTICS</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Start diagnostics after sign-in</h2>
+  <p>Register a separate application account. Then enter an Instagram username, optional profile URL, and the problem category. The next step asks for the exact notification text.</p>
+  <ul class="plain">
+    <li>No Instagram login, OTP, cookie, or backup code is requested.</li>
+    <li>Appeal drafts are never submitted automatically.</li>
+    <li>A 12–24 hour follow-up is a reminder, not a promised unban.</li>
+  </ul>
+</section>
+{% endblock %}
