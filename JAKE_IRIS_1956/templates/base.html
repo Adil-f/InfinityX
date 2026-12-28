@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}JAKE_IRIS_1956 — INSTA RECOVERY X{% endblock %}</title>
   <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
 </head>
 <body class="{% block body_class %}page-default{% endblock %}">
+  <div class="fog" aria-hidden="true"></div>
+  <div class="drips" aria-hidden="true">
+    <span class="drip" style="left:8%; animation-delay:0s"></span>
+    <span class="drip" style="left:18%; animation-delay:1.1s; height:54px"></span>
+    <span class="drip" style="left:31%; animation-delay:.4s; height:72px"></span>
+    <span class="drip" style="left:47%; animation-delay:1.8s"></span>
+    <span class="drip" style="left:63%; animation-delay:.7s; height:60px"></span>
+    <span class="drip" style="left:79%; animation-delay:1.4s"></span>
+    <span class="drip" style="left:91%; animation-delay:.2s; height:48px"></span>
+  </div>
   <div class="scanlines" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="{{ url_for('index') }}">
